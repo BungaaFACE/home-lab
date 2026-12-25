@@ -40,15 +40,7 @@ build_bungaacord_backend:
   extends: .trigger_template
   stage: build
   trigger:
-    project: BungaaFACE/BungaaCord
-    branch: main
-    strategy: depend
-
-build_bungaacord_frontend:
-  extends: .trigger_template
-  stage: build
-  trigger:
-    project: BungaaFACE/BungaaCord
+    project: BungaaFACE/BungaaCord-backend
     branch: main
     strategy: depend
 
@@ -56,17 +48,10 @@ deploy_bungaacord_backend:
   extends: .trigger_template
   stage: deploy
   trigger:
-    project: BungaaFACE/BungaaCord
+    project: BungaaFACE/BungaaCord-backend
     branch: main
     strategy: depend
 
-deploy_bungaacord_frontend:
-  extends: .trigger_template
-  stage: deploy
-  trigger:
-    project: BungaaFACE/BungaaCord
-    branch: main
-    strategy: depend
 #########################################################
 
 #########################################################
@@ -82,7 +67,7 @@ build_hh_booster:
 
 deploy_hh_booster:
   extends: .trigger_template
-  stage: build
+  stage: deploy
   trigger:
     project: BungaaFACE/hh-booster
     branch: main
